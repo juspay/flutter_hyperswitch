@@ -817,6 +817,10 @@ class Card {
   final String? cardType;
   final bool? savedToLocker;
 
+  /// The native SDKs never send the card number, so this is always null for saved cards.
+  @Deprecated('Never populated by the native SDKs.')
+  final String? cardNumber;
+
   Card({
     this.scheme,
     this.issuerCountry,
@@ -827,12 +831,18 @@ class Card {
     this.cardHolderName,
     this.cardFingerprint,
     this.nickName,
-    this.cardNetwork,
+    String? cardNetwork,
     this.cardIsin,
     this.cardIssuer,
     this.cardType,
     this.savedToLocker,
-  });
+    @Deprecated('Never populated by the native SDKs.') this.cardNumber,
+    @Deprecated('Use cardNetwork.') String? cardBrand,
+  }) : cardNetwork = cardNetwork ?? cardBrand;
+
+  /// The native SDKs send the brand as `card_network`; `card_brand` was never populated.
+  @Deprecated('Use cardNetwork.')
+  String? get cardBrand => cardNetwork;
 
   factory Card.fromMap(Map<String, dynamic> map) {
     return Card(
@@ -869,6 +879,8 @@ class Card {
       'card_issuer': cardIssuer,
       'card_type': cardType,
       'saved_to_locker': savedToLocker,
+      'card_number': cardNumber,
+      'card_brand': cardNetwork,
     };
   }
 }
