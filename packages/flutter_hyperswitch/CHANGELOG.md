@@ -1,3 +1,8 @@
+## 1.5.2-patch.5
+
+- Headless Wallet Callback fix.
+- Card Network Mapping fix.
+
 ## 1.5.2-patch.4
 
 * Patch for fixes.

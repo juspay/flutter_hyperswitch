@@ -15,7 +15,7 @@ Flutter Hyperswitch: Simplifying payment integration for Flutter apps with seaml
   s.source           = { :path => '.' }
   s.source_files = 'Classes/**/*'
   s.dependency 'Flutter'
-  s.dependency 'hyperswitch-sdk-ios/sentry', '= 0.4.4.patch4'
+  s.dependency 'hyperswitch-sdk-ios/sentry', '= 0.4.4.patch5'
   s.platform = :ios, '15.1'
 
   # Flutter.framework does not contain a i386 slice.
