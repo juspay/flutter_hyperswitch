@@ -817,8 +817,8 @@ class Card {
   final String? cardType;
   final bool? savedToLocker;
 
-  /// The native SDKs never send the card number, so this is always null for saved cards.
-  @Deprecated('Never populated by the native SDKs.')
+  /// Masked card number, [cardIsin] + `XXXX` + [last4Digits] (e.g. `424242XXXX4242`).
+  /// Null when either part is missing. The native SDKs never send the full number.
   final String? cardNumber;
 
   Card({
@@ -836,9 +836,15 @@ class Card {
     this.cardIssuer,
     this.cardType,
     this.savedToLocker,
-    @Deprecated('Never populated by the native SDKs.') this.cardNumber,
+    String? cardNumber,
     @Deprecated('Use cardNetwork.') String? cardBrand,
-  }) : cardNetwork = cardNetwork ?? cardBrand;
+  }) : cardNetwork = cardNetwork ?? cardBrand,
+       cardNumber = cardNumber ?? _maskedCardNumber(cardIsin, last4Digits);
+
+  static String? _maskedCardNumber(String? isin, String? last4) =>
+      (isin == null || isin.isEmpty || last4 == null || last4.isEmpty)
+          ? null
+          : '${isin}XXXX$last4';
 
   /// The native SDKs send the brand as `card_network`; `card_brand` was never populated.
   @Deprecated('Use cardNetwork.')
