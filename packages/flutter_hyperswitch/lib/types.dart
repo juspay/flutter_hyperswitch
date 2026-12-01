@@ -817,8 +817,8 @@ class Card {
   final String? cardType;
   final bool? savedToLocker;
 
-  /// Masked card number, [cardIsin] + `XXXX` + [last4Digits] (e.g. `424242XXXX4242`).
-  /// Null when either part is missing. The native SDKs never send the full number.
+  /// Masked card number, `**** ` + [last4Digits] (e.g. `**** 4242`), as the native SDKs sent it
+  /// before October 2025. Null when [last4Digits] is missing.
   final String? cardNumber;
 
   Card({
@@ -839,12 +839,10 @@ class Card {
     String? cardNumber,
     @Deprecated('Use cardNetwork.') String? cardBrand,
   }) : cardNetwork = cardNetwork ?? cardBrand,
-       cardNumber = cardNumber ?? _maskedCardNumber(cardIsin, last4Digits);
+       cardNumber = cardNumber ?? _maskedCardNumber(last4Digits);
 
-  static String? _maskedCardNumber(String? isin, String? last4) =>
-      (isin == null || isin.isEmpty || last4 == null || last4.isEmpty)
-          ? null
-          : '${isin}XXXX$last4';
+  static String? _maskedCardNumber(String? last4) =>
+      (last4 == null || last4.isEmpty) ? null : '**** $last4';
 
   /// The native SDKs send the brand as `card_network`; `card_brand` was never populated.
   @Deprecated('Use cardNetwork.')
