@@ -726,6 +726,7 @@ enum PaymentMethodType {
   giftCard,
   cardRedirect,
   realTimePayment,
+  openBanking,
   unknown;
 
   String toStringValue() {
@@ -756,6 +757,8 @@ enum PaymentMethodType {
         return 'card_redirect';
       case PaymentMethodType.realTimePayment:
         return 'real_time_payment';
+      case PaymentMethodType.openBanking:
+        return 'open_banking';
       default:
         return 'unknown';
     }
@@ -789,53 +792,83 @@ enum PaymentMethodType {
         return PaymentMethodType.cardRedirect;
       case 'real_time_payment':
         return PaymentMethodType.realTimePayment;
+      case 'open_banking':
+        return PaymentMethodType.openBanking;
       default:
         return PaymentMethodType.unknown;
     }
   }
 }
 
-/// Represents a card payment method.
+/// Represents a card payment method, with the fields the native Android and iOS SDKs send.
 class Card {
+  final String? scheme;
+  final String? issuerCountry;
   final String? last4Digits;
-  final String? cardNumber;
   final String? expiryMonth;
   final String? expiryYear;
+  final String? cardToken;
   final String? cardHolderName;
+  final String? cardFingerprint;
   final String? nickName;
-  final String? cardBrand;
+  final String? cardNetwork;
+  final String? cardIsin;
+  final String? cardIssuer;
+  final String? cardType;
+  final bool? savedToLocker;
 
   Card({
+    this.scheme,
+    this.issuerCountry,
     this.last4Digits,
-    this.cardNumber,
     this.expiryMonth,
     this.expiryYear,
+    this.cardToken,
     this.cardHolderName,
+    this.cardFingerprint,
     this.nickName,
-    this.cardBrand,
+    this.cardNetwork,
+    this.cardIsin,
+    this.cardIssuer,
+    this.cardType,
+    this.savedToLocker,
   });
 
   factory Card.fromMap(Map<String, dynamic> map) {
     return Card(
+      scheme: map['scheme'] as String?,
+      issuerCountry: map['issuer_country'] as String?,
       last4Digits: map['last4_digits'] as String?,
-      cardNumber: map['card_number'] as String?,
       expiryMonth: map['expiry_month'] as String?,
       expiryYear: map['expiry_year'] as String?,
+      cardToken: map['card_token'] as String?,
       cardHolderName: map['card_holder_name'] as String?,
+      cardFingerprint: map['card_fingerprint'] as String?,
       nickName: map['nick_name'] as String?,
-      cardBrand: map['card_brand'] as String?,
+      cardNetwork: map['card_network'] as String?,
+      cardIsin: map['card_isin'] as String?,
+      cardIssuer: map['card_issuer'] as String?,
+      cardType: map['card_type'] as String?,
+      savedToLocker: map['saved_to_locker'] as bool?,
     );
   }
 
   Map<String, dynamic> toMap() {
     return {
+      'scheme': scheme,
+      'issuer_country': issuerCountry,
       'last4_digits': last4Digits,
-      'card_number': cardNumber,
       'expiry_month': expiryMonth,
       'expiry_year': expiryYear,
+      'card_token': cardToken,
       'card_holder_name': cardHolderName,
+      'card_fingerprint': cardFingerprint,
       'nick_name': nickName,
-      'card_brand': cardBrand,
+      'card_network': cardNetwork,
+      'card_isin': cardIsin,
+      'card_issuer': cardIssuer,
+      'card_type': cardType,
+      'saved_to_locker': savedToLocker,
     };
   }
 }
