@@ -63,7 +63,7 @@ class FlutterHyperswitchPlugin : FlutterPlugin, MethodCallHandler, ActivityAware
             val map = HashMap<String, Any>()
             when (paymentResult) {
                 is PaymentResult.Canceled -> {
-                    map["type"] = "canceled"
+                    map["type"] = "cancelled"
                     map["message"] = paymentResult.data
                 }
 

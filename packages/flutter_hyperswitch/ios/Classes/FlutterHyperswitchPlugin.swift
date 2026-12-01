@@ -72,7 +72,7 @@ public class FlutterHyperswitchPlugin: NSObject, FlutterPlugin {
             case .completed(let data):
                 result(["type": "completed", "message": data])
             case .canceled(let data):
-                result(["type": "canceled", "message": data])
+                result(["type": "cancelled", "message": data])
             case .failed(let error):
                 result(["type": "failed", "message": "\(error)"])
             }
