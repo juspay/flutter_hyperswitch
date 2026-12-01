@@ -1,3 +1,7 @@
+## 1.5.2-patch.6
+
+* Cancelled Status fix.
+
 ## 1.5.2-patch.5
 
 - Headless Wallet Callback fix.
